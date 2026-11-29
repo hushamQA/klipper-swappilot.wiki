@@ -14,6 +14,7 @@ Delta, Cartesian, CoreXY and bed-slinger printers use the same `color_swap.cfg`.
 |---|---|
 | `color_swap.cfg` | **The macro itself** — upload it on every printer |
 | `FLSUN_V400/macros.cfg` and `FLSUN_V400/KlipperScreen.conf` | Ready-made files for the FLSUN V400 only |
+| 🆕 `FLSUN_V400/timelapse_park.cfg` | Optional smooth timelapse: one picture per layer with the head parked (see below) |
 | `KlipperScreen_color_swap.conf` | The four KlipperScreen buttons, to paste into your own `KlipperScreen.conf` (other printers) |
 | `orca_change_filament_gcode.txt` | OrcaSlicer line for the color swap |
 | `orca_before_layer_change_gcode.txt` | OrcaSlicer line for save points (optional) |
@@ -28,6 +29,7 @@ Delta, Cartesian, CoreXY and bed-slinger printers use the same `color_swap.cfg`.
 | `sim/` | Tests: `python sim/run_tests.py` (needs `pip install jinja2`) |
 | `screenshots/` | New screenshots of every window: KlipperScreen, Mainsail and Telegram (used in the wiki) |
 | `ROLLBACK_v6.5/` | `color_swap.cfg` of version 6.5 (to go back) |
+| 🆕 `ROLLBACK_v6.6.1/` | `color_swap.cfg` of version 6.6.1 (before the timelapse line) |
 | `SHA256SUMS.txt` | Checksum of every file |
 
 
@@ -162,6 +164,21 @@ A delta homes upward, so it always works. On other printers homing Z comes **dow
 
 Follow `telegram_bot.txt`, then switch on **Color swap settings → Alerts → Telegram answer buttons**.
 
+
+## Smooth timelapse (optional, 6.6.2)
+
+A hyperlapse takes a picture every few seconds wherever the head is, so the head jumps around the video. `FLSUN_V400/timelapse_park.cfg` takes **one picture per layer with the head parked at the back of the bed**: retract 1 mm, lift to Z150 or more (out of the V400 camera picture), park, picture, then back the same way. The print stays still and only grows. It costs about 3 s per layer (3.5 s measured).
+
+1. Needs [moonraker-timelapse](https://github.com/mainsail-crew/moonraker-timelapse) (`[include timelapse.cfg]`).
+2. Upload `timelapse_park.cfg` and add `[include timelapse_park.cfg]` under `[include timelapse.cfg]` in `printer.cfg`.
+3. Mainsail → **Timelapse** → Mode: **Layer Macro**. (Hyperlapse mode = the old way; the file then does nothing.)
+4. Save & Restart while the printer is not printing.
+
+Every file sliced with the COLOR_SWAP Orca profile already calls it at each layer (`_CS_CHECKPOINT`), so old files need no new slicing. Other files: add `TIMELAPSE_PARK_FRAME` to Orca's **Before layer change G-code**. Park spot, lift and "one picture every N layers" are the `variable_` lines at the top of the file. Without the file, SwapPilot works exactly as before.
+
+**Not needed for this print?** Switch the timelapse **OFF** (Telegram panel → 🎬 Timelapse, or Mainsail → Timelapse): then nothing parks and the print runs at full speed. Or keep it on with `variable_every: 2` (half the time cost).
+
+---
 
 ## Going back to version 6.5
 
