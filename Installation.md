@@ -174,7 +174,13 @@ A hyperlapse takes a picture every few seconds wherever the head is, so the head
 3. Mainsail → **Timelapse** → Mode: **Layer Macro**. (Hyperlapse mode = the old way; the file then does nothing.)
 4. Save & Restart while the printer is not printing.
 
-Every file sliced with the COLOR_SWAP Orca profile already calls it at each layer (`_CS_CHECKPOINT`), so old files need no new slicing. Other files: add `TIMELAPSE_PARK_FRAME` to Orca's **Before layer change G-code**. Park spot, lift and "one picture every N layers" are the `variable_` lines at the top of the file. Without the file, SwapPilot works exactly as before.
+Every file sliced with the COLOR_SWAP Orca profile already calls it at each layer (`_CS_CHECKPOINT`), so old files need no new slicing. Other files: add `TIMELAPSE_PARK_FRAME` to Orca's **Before layer change G-code**. Without the file, SwapPilot works exactly as before.
+
+**Where the head waits** (once, and again after you move the camera): run the macro `TIMELAPSE_PARK_SETUP` (Mainsail / KlipperScreen), or tap **📍 Park spot** on the Telegram panel. A window opens: tap **Back / Front / Left / Right** and **Higher / Lower**. The head goes there at once (look at the camera; Telegram sends a photo) and the choice is saved, no restart. Pick the side where the camera does **not** see the head. **Default** = back, 150 mm.
+
+Safe for the bed: the window moves nothing while a print runs, the head first goes up to 250 mm (or stays higher), moves across up there, and comes down only at the bed edge, never lower than 100 mm. Still, take any print off the bed first.
+
+**Smooth or fast:** Telegram panel → **✨ Mode: Smooth / ⚡ Mode: Fast** (or Mainsail → Timelapse → Mode: Layer Macro / Hyperlapse). Smooth = this file, about 3 s per layer. Fast = the hyperlapse: no extra print time, but the head moves around the video.
 
 **Not needed for this print?** Switch the timelapse **OFF** (Telegram panel → 🎬 Timelapse, or Mainsail → Timelapse): then nothing parks and the print runs at full speed. Or keep it on with `variable_every: 2` (half the time cost).
 
